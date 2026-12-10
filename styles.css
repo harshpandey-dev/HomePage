@@ -3,12 +3,15 @@
   --surface: #ffffff;
   --surface-alt: #f8fafc;
   --border: #e2e8f0;
-  --border-hover: #3b82f6;
+  --border-hover: #2563eb;
   --text: #0f172a;
   --text-muted: #475569;
   --text-hindi: #334155;
   --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-hover: 0 8px 20px -4px rgba(37, 99, 235, 0.14);
+  --shadow-hover: 0 10px 22px -6px rgba(37, 99, 235, 0.16);
+
+  --priority-bg: #fff7ed;
+  --priority-border: #fed7aa;
 
   --old-bg: #eff6ff;
   --old-text: #1d4ed8;
@@ -31,17 +34,20 @@
   --text-muted: #94a3b8;
   --text-hindi: #cbd5e1;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 8px 20px -4px rgba(59, 130, 246, 0.22);
+  --shadow-hover: 0 10px 22px -6px rgba(59, 130, 246, 0.24);
 
-  --old-bg: rgba(37, 99, 235, 0.16);
+  --priority-bg: rgba(234, 88, 12, 0.08);
+  --priority-border: rgba(251, 146, 60, 0.3);
+
+  --old-bg: rgba(37, 99, 235, 0.18);
   --old-text: #93c5fd;
-  --old-border: rgba(59, 130, 246, 0.35);
-  --old-hover: rgba(37, 99, 235, 0.28);
+  --old-border: rgba(59, 130, 246, 0.38);
+  --old-hover: rgba(37, 99, 235, 0.32);
 
-  --new-bg: rgba(217, 119, 6, 0.16);
+  --new-bg: rgba(217, 119, 6, 0.18);
   --new-text: #fcd34d;
-  --new-border: rgba(245, 158, 11, 0.35);
-  --new-hover: rgba(217, 119, 6, 0.28);
+  --new-border: rgba(245, 158, 11, 0.38);
+  --new-hover: rgba(217, 119, 6, 0.32);
 }
 
 *,
@@ -76,7 +82,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -91,8 +97,8 @@ body {
 }
 
 .brand-logo svg {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   display: block;
 }
 
@@ -106,13 +112,43 @@ body {
 .hindi-title {
   font-weight: 600;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.topbar-mail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color 0.15s, transform 0.12s;
+}
+
+.topbar-mail-btn:hover {
+  border-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.topbar-mail-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.topbar-mail-btn small {
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .search-box {
@@ -131,7 +167,7 @@ body {
 }
 
 .search-box input {
-  width: 240px;
+  width: 230px;
   padding: 6px 28px 6px 32px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -145,7 +181,7 @@ body {
 
 .search-box input:focus {
   border-color: var(--border-hover);
-  width: 280px;
+  width: 270px;
 }
 
 .clear-btn {
@@ -179,9 +215,16 @@ body {
   transform: translateY(-1px);
 }
 
-/* Main Option C Dashboard */
-.dashboard-c {
+/* LAYOUT A: 2-Column Bento */
+.dashboard-a {
   flex: 1;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.right-column {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -222,7 +265,7 @@ body {
 .hindi-inline {
   font-weight: 600;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .cat-badge {
@@ -268,126 +311,100 @@ body {
   border: 1px solid var(--new-border);
 }
 
-/* Top Aadhaar Priority Row (Appointment & Login) */
-.aadhaar-top-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.priority-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+/* TOP PRIORITY ZONE (Download Aadhaar Old/New, Card Cutter, Appointment, Login) */
+.priority-zone {
+  background: var(--priority-bg);
+  border: 1.5px solid var(--priority-border);
   border-radius: 12px;
-  border: 1.5px solid var(--border);
-  background: var(--surface-alt);
-  text-decoration: none;
-  color: var(--text);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
-}
-
-.priority-btn:hover {
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-1px);
-}
-
-.priority-btn .pic-wrap {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.priority-btn .pic-wrap svg {
-  width: 30px;
-  height: 30px;
-}
-
-.priority-text {
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  gap: 6px;
 }
 
-.priority-text .en {
-  font-size: 0.92rem;
+.priority-label {
+  font-size: 0.72rem;
   font-weight: 700;
+  color: #ea580c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.priority-text .hi {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--text-hindi);
+[data-theme="dark"] .priority-label {
+  color: #fb923c;
 }
 
-.priority-arrow {
-  margin-left: auto;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* Big Picture Grid for 7 Aadhaar Services */
-.aadhaar-big-grid {
+.priority-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
-.aadhaar-card {
+/* Split Card (Layout A style: Picture + Title + Old/New side-by-side) */
+.aadhaar-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+}
+
+.split-card {
   border: 1px solid var(--border);
   background: var(--surface-alt);
   border-radius: 12px;
-  padding: 10px 8px 8px;
+  padding: 9px 10px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  justify-content: space-between;
   gap: 7px;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.aadhaar-card:hover {
+.split-card.is-priority {
+  background: var(--surface);
+  border-color: var(--priority-border);
+}
+
+.split-card:hover {
   border-color: var(--border-hover);
   box-shadow: var(--shadow-hover);
 }
 
-.aadhaar-card .pic-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pic-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
-.aadhaar-card .pic-box svg {
-  width: 34px;
-  height: 34px;
+.pic-box svg {
+  width: 36px;
+  height: 36px;
 }
 
 .card-titles {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  flex: 1;
-  justify-content: center;
+  min-width: 0;
 }
 
 .card-titles .en {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .card-titles .hi {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-hindi);
   line-height: 1.25;
@@ -396,27 +413,24 @@ body {
 .split-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px;
-  width: 100%;
-  margin-top: auto;
+  gap: 6px;
 }
 
 .split-link {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 5px 4px;
-  border-radius: 7px;
+  gap: 4px;
+  padding: 6px 6px;
+  border-radius: 8px;
   text-decoration: none;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  line-height: 1.15;
   transition: background-color 0.15s, transform 0.1s;
 }
 
 .split-link .sub-hi {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 500;
   opacity: 0.9;
 }
@@ -431,9 +445,7 @@ body {
   border: 1px solid var(--old-border);
 }
 
-.link-old:hover {
-  background: var(--old-hover);
-}
+.link-old:hover { background: var(--old-hover); }
 
 .link-new {
   background: var(--new-bg);
@@ -441,26 +453,58 @@ body {
   border: 1px solid var(--new-border);
 }
 
-.link-new:hover {
-  background: var(--new-hover);
-}
+.link-new:hover { background: var(--new-hover); }
 
-/* Bottom Strip: Voter + NSDL + Cyber Portal */
-.strip-row {
-  display: grid;
-  grid-template-columns: 1.1fr 2fr 4.4fr;
+/* Single-link Priority Card (e.g. Card Cutter, Appointment, Login) */
+.single-card-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
   gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
 }
 
-.strip-tiles {
+.single-card-btn.is-priority {
+  border-color: var(--priority-border);
+}
+
+.single-card-btn:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.open-tag {
+  margin-left: auto;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Right Column Category Panels */
+.panel-voter { flex: 0.8; }
+.panel-nsdl { flex: 1; }
+.panel-cyber { flex: 1.1; }
+
+.tile-grid {
   display: grid;
   gap: 8px;
   flex: 1;
 }
 
-.cols-1 { grid-template-columns: 1fr; }
+.cols-2-wide { grid-template-columns: 1fr; }
 .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .tile-btn {
   display: flex;
@@ -478,6 +522,14 @@ body {
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
 }
 
+.tile-btn.horizontal {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px 14px;
+  gap: 12px;
+}
+
 .tile-btn:hover {
   border-color: var(--border-hover);
   box-shadow: var(--shadow-hover);
@@ -485,27 +537,23 @@ body {
 }
 
 .tile-btn .pic-box {
-  width: 46px;
-  height: 46px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
 }
 
 .tile-btn .pic-box svg {
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
 }
 
 .tile-btn .en {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .tile-btn .hi {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: var(--text-hindi);
   line-height: 1.2;
@@ -536,57 +584,39 @@ body {
   font-weight: 600;
 }
 
-/* Responsive Breakpoints */
-@media (min-width: 1200px) and (min-height: 700px) {
+/* Full-window fit on desktop */
+@media (min-width: 1100px) and (min-height: 700px) {
   .app-shell {
     height: 100vh;
     overflow: hidden;
   }
-  .panel-aadhaar {
-    flex: 1.25;
-    justify-content: space-between;
-  }
-  .aadhaar-big-grid {
-    flex: 1;
-  }
-  .aadhaar-card {
-    justify-content: space-between;
+}
+
+@media (max-width: 1099px) {
+  .dashboard-a {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 1199px) {
-  .aadhaar-big-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .strip-row {
-    grid-template-columns: 1fr 1.6fr;
-  }
-  .panel-cyber {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 680px) {
   .topbar {
     flex-direction: column;
     align-items: stretch;
   }
-  .search-box,
+  .topbar-actions {
+    flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1;
+  }
   .search-box input,
   .search-box input:focus {
     width: 100%;
   }
-  .aadhaar-top-row {
-    grid-template-columns: 1fr;
-  }
-  .aadhaar-big-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .strip-row {
-    grid-template-columns: 1fr;
-  }
+  .priority-grid,
+  .aadhaar-split-grid,
   .cols-2,
-  .cols-5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .cols-3 {
+    grid-template-columns: 1fr;
   }
 }

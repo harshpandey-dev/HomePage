@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Citizen Service Hub | नागरिक सेवा केंद्र</title>
-  <meta name="description" content="One-click dashboard for Aadhaar (Old & New), Voter ID, NSDL PAN, and Cyber Portal services in English & Hindi." />
+  <meta name="description" content="One-click visual dashboard for Aadhaar (Old & New), Card Cutter, Voter ID, NSDL PAN, and Cyber Portal services in English & Hindi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,17 +16,12 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="9" fill="url(#brandGrad)" />
-            <path d="M9 11.5C9 10.12 10.12 9 11.5 9H20.5C21.88 9 23 10.12 23 11.5V20.5C23 21.88 21.88 23 20.5 23H11.5C10.12 23 9 21.88 9 20.5V11.5Z" stroke="white" stroke-width="2" />
-            <circle cx="16" cy="14" r="2.2" fill="white" />
-            <path d="M12.2 19.5C12.8 17.8 14.2 17 16 17C17.8 17 19.2 17.8 19.8 19.5" stroke="white" stroke-width="2" stroke-linecap="round" />
-            <defs>
-              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32">
-                <stop stop-color="#2563EB" />
-                <stop offset="1" stop-color="#0EA5E9" />
-              </linearGradient>
-            </defs>
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <path d="M9 17C9 12 13 8 18 8C23 8 27 12 27 17" stroke="#FF6B00" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M12 19C12 15.5 14.7 12.5 18 12.5C21.3 12.5 24 15.5 24 19" stroke="#138808" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="3" fill="#DC2626"/>
+            <path d="M11 26H25" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -35,6 +30,15 @@
       </div>
 
       <div class="topbar-actions">
+        <a class="topbar-mail-btn searchable" href="https://cybercafe-q4j0.onrender.com/" target="_blank" rel="noopener noreferrer"
+           data-search="cybercafe mail email inbox साइबरकैफे मेल">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="24" height="18" rx="3.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+            <path d="M3.5 7L14 15.5L24.5 7" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Mail <small>/ मेल</small></span>
+        </a>
+
         <label class="search-box" aria-label="Search services">
           <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M14.5 14.5L18 18M16.5 9.5C16.5 13.366 13.366 16.5 9.5 16.5C5.63401 16.5 2.5 13.366 2.5 9.5C2.5 5.63401 5.63401 2.5 9.5 2.5C13.366 2.5 16.5 5.63401 16.5 9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -49,9 +53,9 @@
       </div>
     </header>
 
-    <!-- Option C Layout: Main Aadhaar Big Grid + Quick Strip -->
-    <main class="dashboard-c" id="dashboardGrid">
-      <!-- SECTION 1: Aadhaar Services (Book Appointment & Login on Top + Big Picture Grid) -->
+    <!-- LAYOUT A: Left Aadhaar Panel + Right Stacked Categories -->
+    <main class="dashboard-a" id="dashboardGrid">
+      <!-- LEFT: Aadhaar Services (Topmost Priority + Side-by-Side Old/New Cards) -->
       <section class="panel panel-aadhaar" data-category="aadhaar">
         <div class="panel-header">
           <div class="panel-title">
@@ -64,15 +68,18 @@
           </div>
         </div>
 
-        <!-- Top Priority under Aadhaar Services: Book Appointment & Aadhaar Login -->
-        <div class="aadhaar-top-row" id="aadhaarTopRow"></div>
+        <!-- TOPMOST PRIORITY: Download Aadhaar (Old/New) & Card Cutter + Appointment & Login -->
+        <div class="priority-zone">
+          <div class="priority-label">★ Top Priority / मुख्य सेवाएं</div>
+          <div class="priority-grid" id="aadhaarTopRow"></div>
+        </div>
 
-        <!-- Big Picture Grid: 7 Old & New Side-by-Side Cards -->
-        <div class="aadhaar-big-grid" id="aadhaarGrid"></div>
+        <!-- Remaining 6 Side-by-Side Old & New Aadhaar Cards -->
+        <div class="aadhaar-split-grid" id="aadhaarGrid"></div>
       </section>
 
-      <!-- SECTION 2 (Bottom/Top Strip): Voter, NSDL PAN, Cyber Portal -->
-      <div class="strip-row">
+      <!-- RIGHT COLUMN: Voter, NSDL PAN, Mail, and Cyber Portal (Last) -->
+      <div class="right-column">
         <!-- Voter Services -->
         <section class="panel panel-voter" data-category="voter">
           <div class="panel-header">
@@ -81,7 +88,7 @@
               <h2>Voter Services <span class="hindi-inline">/ मतदाता सेवाएं</span></h2>
             </div>
           </div>
-          <div class="strip-tiles cols-1" id="voterGrid"></div>
+          <div class="tile-grid cols-2-wide" id="voterGrid"></div>
         </section>
 
         <!-- NSDL / PAN Services -->
@@ -92,10 +99,10 @@
               <h2>PAN Services <span class="hindi-inline">/ पैन कार्ड सेवाएं</span></h2>
             </div>
           </div>
-          <div class="strip-tiles cols-2" id="nsdlGrid"></div>
+          <div class="tile-grid cols-2" id="nsdlGrid"></div>
         </section>
 
-        <!-- Cyber Portal (Last Category) -->
+        <!-- Cyber Portal (3 Portals in Last Separate Category) -->
         <section class="panel panel-cyber" data-category="cyber">
           <div class="panel-header">
             <div class="panel-title">
@@ -103,7 +110,7 @@
               <h2>Cyber Portal <span class="hindi-inline">/ साइबर पोर्टल</span></h2>
             </div>
           </div>
-          <div class="strip-tiles cols-5" id="cyberGrid"></div>
+          <div class="tile-grid cols-3" id="cyberGrid"></div>
         </section>
       </div>
     </main>
