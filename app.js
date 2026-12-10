@@ -442,8 +442,7 @@ function setupTheme() {
   const icon = document.getElementById("themeIcon");
 
   const saved = localStorage.getItem("hub-theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = saved || (prefersDark ? "dark" : "light");
+  const initialTheme = saved || "light";
 
   const applyTheme = (theme) => {
     html.setAttribute("data-theme", theme);
