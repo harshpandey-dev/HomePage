@@ -1,0 +1,592 @@
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --border-hover: #3b82f6;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-hindi: #334155;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 8px 20px -4px rgba(37, 99, 235, 0.14);
+
+  --old-bg: #eff6ff;
+  --old-text: #1d4ed8;
+  --old-border: #bfdbfe;
+  --old-hover: #dbeafe;
+
+  --new-bg: #fffbeb;
+  --new-text: #b45309;
+  --new-border: #fde68a;
+  --new-hover: #fef3c7;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #1f2937;
+  --border-hover: #60a5fa;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-hindi: #cbd5e1;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 8px 20px -4px rgba(59, 130, 246, 0.22);
+
+  --old-bg: rgba(37, 99, 235, 0.16);
+  --old-text: #93c5fd;
+  --old-border: rgba(59, 130, 246, 0.35);
+  --old-hover: rgba(37, 99, 235, 0.28);
+
+  --new-bg: rgba(217, 119, 6, 0.16);
+  --new-text: #fcd34d;
+  --new-border: rgba(245, 158, 11, 0.35);
+  --new-hover: rgba(217, 119, 6, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-height: 100vh;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hindi-title {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 240px;
+  padding: 6px 28px 6px 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, width 0.2s;
+}
+
+.search-box input:focus {
+  border-color: var(--border-hover);
+  width: 280px;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.theme-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  transition: border-color 0.15s, transform 0.12s;
+}
+
+.theme-btn:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+/* Main Option C Dashboard */
+.dashboard-c {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.hindi-inline {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.cat-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.cat-aadhaar { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
+.cat-voter { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.cat-nsdl { background: rgba(99, 102, 241, 0.14); color: #4f46e5; }
+.cat-cyber { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+
+[data-theme="dark"] .cat-aadhaar { color: #fb923c; }
+[data-theme="dark"] .cat-voter { color: #34d399; }
+[data-theme="dark"] .cat-nsdl { color: #a5b4fc; }
+[data-theme="dark"] .cat-cyber { color: #38bdf8; }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pill-old {
+  background: var(--old-bg);
+  color: var(--old-text);
+  border: 1px solid var(--old-border);
+}
+
+.pill-new {
+  background: var(--new-bg);
+  color: var(--new-text);
+  border: 1px solid var(--new-border);
+}
+
+/* Top Aadhaar Priority Row (Appointment & Login) */
+.aadhaar-top-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.priority-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.priority-btn:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.priority-btn .pic-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.priority-btn .pic-wrap svg {
+  width: 30px;
+  height: 30px;
+}
+
+.priority-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.priority-text .en {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.priority-text .hi {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-hindi);
+}
+
+.priority-arrow {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Big Picture Grid for 7 Aadhaar Services */
+.aadhaar-big-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aadhaar-card {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 10px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.aadhaar-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+.aadhaar-card .pic-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.aadhaar-card .pic-box svg {
+  width: 34px;
+  height: 34px;
+}
+
+.card-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
+}
+
+.card-titles .en {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card-titles .hi {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-hindi);
+  line-height: 1.25;
+}
+
+.split-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.split-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 4px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.split-link .sub-hi {
+  font-size: 0.65rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.split-link:active {
+  transform: scale(0.97);
+}
+
+.link-old {
+  background: var(--old-bg);
+  color: var(--old-text);
+  border: 1px solid var(--old-border);
+}
+
+.link-old:hover {
+  background: var(--old-hover);
+}
+
+.link-new {
+  background: var(--new-bg);
+  color: var(--new-text);
+  border: 1px solid var(--new-border);
+}
+
+.link-new:hover {
+  background: var(--new-hover);
+}
+
+/* Bottom Strip: Voter + NSDL + Cyber Portal */
+.strip-row {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr 4.4fr;
+  gap: 10px;
+}
+
+.strip-tiles {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+}
+
+.cols-1 { grid-template-columns: 1fr; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.tile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.tile-btn:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.tile-btn .pic-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tile-btn .pic-box svg {
+  width: 30px;
+  height: 30px;
+}
+
+.tile-btn .en {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tile-btn .hi {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-hindi);
+  line-height: 1.2;
+}
+
+/* Utilities */
+.hidden {
+  display: none !important;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+}
+
+.empty-state button {
+  margin-left: 8px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .app-shell {
+    height: 100vh;
+    overflow: hidden;
+  }
+  .panel-aadhaar {
+    flex: 1.25;
+    justify-content: space-between;
+  }
+  .aadhaar-big-grid {
+    flex: 1;
+  }
+  .aadhaar-card {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 1199px) {
+  .aadhaar-big-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .strip-row {
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .panel-cyber {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-box,
+  .search-box input,
+  .search-box input:focus {
+    width: 100%;
+  }
+  .aadhaar-top-row {
+    grid-template-columns: 1fr;
+  }
+  .aadhaar-big-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .strip-row {
+    grid-template-columns: 1fr;
+  }
+  .cols-2,
+  .cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
